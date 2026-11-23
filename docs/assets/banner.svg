@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="420" viewBox="0 0 1440 420" role="img" aria-labelledby="title desc">
+  <title id="title">NFC inspired signal simulation</title>
+  <desc id="desc">EECS 50 project studying noise, filtering and communication reliability. OOK samples pass through a noisy channel and an averaging receiver.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.8"><stop stop-color="#09192c"/><stop offset="1" stop-color="#102f45"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#74c2d3" stroke-opacity=".07"/></pattern>
+    <linearGradient id="wave" x2="1"><stop stop-color="#4cdbcc"/><stop offset="1" stop-color="#9beadf"/></linearGradient>
+  </defs>
+  <rect width="1440" height="420" rx="18" fill="url(#bg)"/>
+  <rect width="1440" height="420" rx="18" fill="url(#grid)"/>
+  <circle cx="1350" cy="10" r="260" fill="#46bdb0" opacity=".04"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="64" y="68" font-size="17" fill="#72d9cf" letter-spacing="3">UC IRVINE / EECS 50 / FALL 2026</text>
+    <text x="64" y="151" font-size="58" fill="#f2f7fc" font-weight="700">NFC Inspired</text>
+    <text x="64" y="220" font-size="58" fill="#f2f7fc" font-weight="700">Signal Simulation</text>
+    <text x="66" y="270" font-size="24" fill="#a8c0d4">Noise, filtering, and communication reliability</text>
+    <rect x="64" y="320" width="144" height="36" rx="18" fill="#19475a"/>
+    <text x="136" y="344" text-anchor="middle" font-size="15" fill="#b8f5e9">OOK + AWGN</text>
+    <rect x="222" y="320" width="156" height="36" rx="18" fill="#19475a"/>
+    <text x="300" y="344" text-anchor="middle" font-size="15" fill="#b8f5e9">BER EVALUATION</text>
+    <text x="798" y="85" font-size="15" fill="#adc5d8" letter-spacing="2">TRANSMIT / CHANNEL / RECOVER</text>
+    <path d="M800 155H850V117H920V155H965V117H1040V155H1085V117H1160V155H1220V117H1350" fill="none" stroke="url(#wave)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M800 227L817 209L833 235L850 215L866 174L883 191L899 170L916 193L933 239L949 218L966 235L983 179L999 197L1016 173L1033 190L1049 234L1066 219L1083 241L1099 181L1116 196L1133 172L1149 193L1166 231L1183 211L1199 236L1216 220L1233 180L1249 198L1266 174L1283 196L1299 181L1316 200L1333 176L1350 192" fill="none" stroke="#f0b865" stroke-width="2" opacity=".85"/>
+    <path d="M800 312H850V276H920V312H965V276H1040V312H1085V276H1160V312H1220V276H1350" fill="none" stroke="#91a9f5" stroke-width="4" stroke-linejoin="round"/>
+    <text x="800" y="365" font-size="16" fill="#aac3d6">Discrete-time signals. Reproducible experiments.</text>
+  </g>
+</svg>

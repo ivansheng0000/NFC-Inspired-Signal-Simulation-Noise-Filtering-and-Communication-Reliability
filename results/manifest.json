@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-22",
+  "seeds": [
+    50,
+    51,
+    52,
+    53,
+    54
+  ],
+  "generator": "PCG64",
+  "numpy": "2.5.5",
+  "matplotlib": "3.11.2",
+  "python": "3.12.14",
+  "messages_per_seed": 2000,
+  "message_length": 32,
+  "bits_per_point": 320000,
+  "snr_definition": "(g^2/2)/sigma^2; total OOK sample power including DC",
+  "threshold": "g/2 (ideal gain knowledge); fixed 0.5 diagnostic also saved",
+  "model": "reference components, perfect timing, independent AWGN",
+  "interval": "two-sided 95% Wilson; Bernoulli independence assumed"
+}

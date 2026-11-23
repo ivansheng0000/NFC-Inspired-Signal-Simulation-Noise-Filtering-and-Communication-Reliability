@@ -1,1 +1,133 @@
-# NFC-Inspired-Signal-Simulation-Noise-Filtering-and-Communication-Reliability
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="NFC-inspired signal simulation — noise, filtering and communication reliability" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/ivansheng0000/NFC-Inspired-Signal-Simulation-Noise-Filtering-and-Communication-Reliability/actions/workflows/evaluation.yml"><img src="https://github.com/ivansheng0000/NFC-Inspired-Signal-Simulation-Noise-Filtering-and-Communication-Reliability/actions/workflows/evaluation.yml/badge.svg?branch=main" alt="Evaluation checks" /></a>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/Model-OOK%20%2B%20AWGN-137C80" alt="OOK and AWGN model" />
+  <img src="https://img.shields.io/badge/EECS%2050-Fall%202026-D59545" alt="EECS 50 Fall 2026" />
+</p>
+
+# NFC Inspired Signal Simulation
+
+**Noise, filtering, and communication reliability** · UC Irvine EECS 50
+
+How much can a simple receiver improve a noisy digital link? This project studies
+an NFC-inspired, baseband OOK signal with adjustable attenuation and Gaussian
+noise. We compare single-sample threshold decisions with per-bit averaging,
+measuring both bit errors and complete-message reliability.
+
+**Current milestone:** Zesen Long’s evaluation and integration contribution is
+available, with reproducible sweeps, confidence intervals, and reference receiver
+checks. Connecting the teammates’ transmitter, channel, and filtering modules is
+the next step. The reference components here support evaluator validation.
+
+[Quick start](#quick-start) · [Results](#reference-results) ·
+[Methods](docs/METHODS.md) · [Integration guide](docs/INTEGRATION.md) ·
+[Team](#team-and-progress)
+
+## Signal chain
+
+```mermaid
+flowchart LR
+    A[Binary messages] --> B[OOK amplitude envelope]
+    B --> C[Attenuation + AWGN]
+    C --> D[Single-sample decision]
+    C --> E[Per-bit averaging]
+    D --> F[BER + message success]
+    E --> F
+```
+
+## Quick start
+
+Use **Python 3.12**. From the repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+
+# Check metric counts, message boundaries, FIR alignment and Gaussian theory
+python src/verify_evaluation.py
+
+# Run all sweeps without replacing the checked-in reference snapshot
+python src/run_experiments.py --output-dir artifacts/latest
+
+# Evaluate a saved receiver output through the integration interface
+python src/evaluation.py results/example_reference_receiver_output.npz --message-length 32
+```
+
+On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in
+PowerShell. Running `python src/run_experiments.py` without `--output-dir`
+regenerates `results/` and `figures/` in the repository root.
+
+## Reference results
+
+![BER, message reliability, sampling sweep and waveform](figures/performance.png)
+
+At **received sample SNR = 0 dB**, gain **g = 1**, and **8 samples per bit**:
+
+| Receiver | Incorrect bits / 320,000 | BER | Successful 32-bit messages / 10,000 |
+| :-- | --: | --: | --: |
+| Single sample | 76,916 | 0.24036 | 1 (0.01%) |
+| Per-bit average | 7,384 | 0.02308 | 4,727 (47.27%) |
+
+Averaging reduced measured BER by approximately **10.4×** in this ideal model.
+The result depends on independent sample noise, correct symbol timing, and a
+gain-aware threshold. SNR includes OOK’s DC power and is **sample SNR, not Eb/N0**.
+Increasing samples per bit adds independent observations at fixed per-sample
+noise; it does not demonstrate a free gain at fixed physical bandwidth or energy.
+
+Every operating point pools **five seeds**, **320,000 bits**, and **10,000
+messages**. CSV/JSON records include counts and 95% Wilson intervals. The
+checked-in [manifest](results/manifest.json) identifies the November 22, 2026
+reference run; fresh runs record their execution time separately.
+
+[Raw metrics](results/metrics.csv) · [Structured metrics](results/metrics.json) ·
+[Recorded output](results/run_output.txt) · [Verification output](results/verification.txt)
+
+## Repository map
+
+```text
+src/
+  evaluation.py          BER, message success, confidence intervals, NPZ interface
+  run_experiments.py     Reference model, parameter sweeps, plots and metadata
+  verify_evaluation.py   Metric, synchronization and analytical checks
+results/                Curated reference data and an example receiver output
+figures/                Measured performance figure
+docs/                   Model assumptions and teammate integration contract
+.github/workflows/      Automated evaluation and reproducibility checks
+```
+
+## Team and progress
+
+| Team member | Technical area | Current repository status |
+| :-- | :-- | :-- |
+| Leyan Pan | Transmitter and baseline receiver | Assigned module; teammate implementation pending integration |
+| Ivan Sheng | Channel and digital filtering | Assigned module; teammate implementation pending integration |
+| **Zesen Long** | **Evaluation and integration** | **Metrics, sweeps, plots, reference checks, and NPZ interface included** |
+
+The complete system demonstration remains an integration milestone. This is an
+educational simulation, with no antenna, RF hardware, or payment protocol.
+
+## Next milestones
+
+- [x] Implement BER and complete-message success measurements.
+- [x] Run SNR, attenuation, and samples-per-bit sweeps.
+- [x] Compare measured BER with ideal Gaussian predictions.
+- [x] Define a reusable interface for teammates’ decoded bit arrays.
+- [ ] Integrate the team’s transmitter, channel, and convolution receiver.
+- [ ] Evaluate preamble-based thresholds, timing offsets, and non-white noise.
+- [ ] Prepare the integrated classroom demonstration.
+
+## Development
+
+Follow the [integration guide](docs/INTEGRATION.md) when connecting modules and
+the [contribution notes](CONTRIBUTING.md) when proposing changes. Automated checks
+run on pushes and pull requests. They verify the evaluator, exercise the NPZ
+interface, and reproduce the numerical reference metrics.
+
+AI assistance in code preparation and documentation is described in
+[AI assistance](docs/AI_ASSISTANCE.md). Technical claims should be checked against
+the source, recorded counts, and stated model assumptions.

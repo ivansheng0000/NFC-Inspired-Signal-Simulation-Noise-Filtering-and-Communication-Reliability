@@ -1,0 +1,25 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Local experiments; curated results/ and figures/ remain tracked
+artifacts/
+.matplotlib/
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+
+# Local report exports and personal working material
+backups/
+*.docx
+*.pdf
+*.log

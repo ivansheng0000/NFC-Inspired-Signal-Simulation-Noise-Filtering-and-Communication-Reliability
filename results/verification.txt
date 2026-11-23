@@ -1,0 +1,3 @@
+PASS: known error/message counts; incomplete-message rejection;
+PASS: aligned mean equals FIR convolution at bit ends; noiseless decoding;
+PASS: reference BER agrees with Gaussian prediction within six standard errors.

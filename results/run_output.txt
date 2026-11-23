@@ -1,0 +1,14 @@
+EECS 50 | Zesen Long | Evaluation & Integration | 2026-11-22
+NumPy 2.5.5; Matplotlib 3.11.2; seeds=[50, 51, 52, 53, 54]
+Each operating point: 320000 bits; 10000 messages of 32 bits.
+Reference OOK model; ideal gain/timing; independent Gaussian sample noise.
+SNR = (g^2/2)/sigma^2 (total sample power, not Eb/N0).
+snr=0, single : errors= 76916; BER=0.240363; message success=0.0001
+snr=0, average: errors=  7384; BER=0.023075; message success=0.4727
+gain=0.2, single : errors=110300; BER=0.344687; message success=0.0000
+gain=0.2, average: errors= 41625; BER=0.130078; message success=0.0125
+samples=1, single : errors= 76438; BER=0.238869; message success=0.0001
+samples=1, average: errors= 76438; BER=0.238869; message success=0.0001
+samples=8, single : errors= 76916; BER=0.240363; message success=0.0001
+samples=8, average: errors=  7384; BER=0.023075; message success=0.4727
+Saved metrics.csv, metrics.json, manifest.json and figures/performance.png.
