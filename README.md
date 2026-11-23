@@ -94,6 +94,7 @@ src/
   evaluation.py          BER, message success, confidence intervals, NPZ interface
   run_experiments.py     Reference model, parameter sweeps, plots and metadata
   verify_evaluation.py   Metric, synchronization and analytical checks
+  verify_reproduction.py Exact count checks and portable float comparison
 results/                Curated reference data and an example receiver output
 figures/                Measured performance figure
 docs/                   Model assumptions and teammate integration contract
@@ -126,7 +127,9 @@ educational simulation, with no antenna, RF hardware, or payment protocol.
 Follow the [integration guide](docs/INTEGRATION.md) when connecting modules and
 the [contribution notes](CONTRIBUTING.md) when proposing changes. Automated checks
 run on pushes and pull requests. They verify the evaluator, exercise the NPZ
-interface, and reproduce the numerical reference metrics.
+interface, and reproduce the numerical reference metrics. Counts and record
+structure must match exactly; floating-point fields allow only roundoff-scale
+differences (`rtol = 1e-12`, `atol = 1e-15`) across operating systems.
 
 AI assistance in code preparation and documentation is described in
 [AI assistance](docs/AI_ASSISTANCE.md). Technical claims should be checked against

@@ -36,5 +36,5 @@ jobs:
       - name: Reproduce reference sweeps
         run: |
           python src/run_experiments.py --output-dir /tmp/nfc-evaluation
-          python -c "import json; a=json.load(open('/tmp/nfc-evaluation/results/metrics.json')); b=json.load(open('results/metrics.json')); assert a == b, 'Numerical results differ from the reference snapshot'"
+          python src/verify_reproduction.py /tmp/nfc-evaluation/results/metrics.json results/metrics.json
 

@@ -3,6 +3,16 @@ import math
 import numpy as np
 from evaluation import evaluate_bits, integrate_and_dump
 from run_experiments import simulate, theory
+from verify_reproduction import compare_metrics
+
+compare_metrics({'errors': 3, 'probability': .1 + 1e-16}, {'errors': 3, 'probability': .1})
+for changed in [{'errors': 4, 'probability': .1}, {'errors': 3, 'probability': .1001}]:
+    try:
+        compare_metrics(changed, {'errors': 3, 'probability': .1})
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError('Reproduction check must reject changed counts or material drift')
 
 r=evaluate_bits([0,1,1,0,1,0,0,1],[0,0,1,0,1,0,1,1],4)
 assert r['bit_errors']==2 and r['ber']==.25 and r['message_success']==0
