@@ -134,3 +134,23 @@ differences (`rtol = 1e-12`, `atol = 1e-15`) across operating systems.
 AI assistance in code preparation and documentation is described in
 [AI assistance](docs/AI_ASSISTANCE.md). Technical claims should be checked against
 the source, recorded counts, and stated model assumptions.
+
+## Modular signal simulation
+
+Verify the transmitter and single-sample receiver:
+
+```bash
+python src/verify_transmitter_receiver.py
+```
+
+Run the transmitter, channel, single-sample receiver, and averaging receiver
+on the same noisy signal, then save metrics, bit arrays, and waveform plots:
+
+```bash
+python src/run_signal_simulation.py
+python src/run_signal_simulation.py --noise-std 0 --output-dir artifacts/noiseless
+```
+
+Default outputs are in `artifacts/signal_simulation/`: `single.npz`,
+`average.npz`, `metrics.json`, and `waveforms.png`. The simulation entry
+function is `run_signal_simulation()`.
