@@ -1,0 +1,1262 @@
+[
+  {
+    "experiment": "snr",
+    "value": -8,
+    "receiver": "single",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 1.7761719292909024,
+    "bits": 320000,
+    "bit_errors": 124544,
+    "ber": 0.3892,
+    "ber_ci95": [
+      0.3875120309539723,
+      0.3908906292243269
+    ],
+    "messages": 10000,
+    "message_successes": 0,
+    "message_success": 0.0,
+    "message_ci95": [
+      0.0,
+      0.00038399837067659573
+    ],
+    "theory_ber": 0.3891618229220964,
+    "theory_message_success": 1.4113590662201208e-07
+  },
+  {
+    "experiment": "snr",
+    "value": -8,
+    "receiver": "average",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 1.7761719292909024,
+    "bits": 320000,
+    "bit_errors": 68446,
+    "ber": 0.21389375,
+    "ber_ci95": [
+      0.21247645491439593,
+      0.2153179141617546
+    ],
+    "messages": 10000,
+    "message_successes": 6,
+    "message_success": 0.0006,
+    "message_ci95": [
+      0.0002750134763309977,
+      0.001308524096300786
+    ],
+    "theory_ber": 0.21295373169122403,
+    "theory_message_success": 0.0004699032526675338
+  },
+  {
+    "experiment": "snr",
+    "value": -8,
+    "receiver": "average_fixed_threshold",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 1.7761719292909024,
+    "bits": 320000,
+    "bit_errors": 68446,
+    "ber": 0.21389375,
+    "ber_ci95": [
+      0.21247645491439593,
+      0.2153179141617546
+    ],
+    "messages": 10000,
+    "message_successes": 6,
+    "message_success": 0.0006,
+    "message_ci95": [
+      0.0002750134763309977,
+      0.001308524096300786
+    ]
+  },
+  {
+    "experiment": "snr",
+    "value": -4,
+    "receiver": "single",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 1.1206887238456493,
+    "bits": 320000,
+    "bit_errors": 105103,
+    "ber": 0.328446875,
+    "ber_ci95": [
+      0.3268217244223702,
+      0.3300761443673435
+    ],
+    "messages": 10000,
+    "message_successes": 0,
+    "message_success": 0.0,
+    "message_ci95": [
+      0.0,
+      0.00038399837067659573
+    ],
+    "theory_ber": 0.327742925797194,
+    "theory_message_success": 3.0278349163672016e-06
+  },
+  {
+    "experiment": "snr",
+    "value": -4,
+    "receiver": "average",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 1.1206887238456493,
+    "bits": 320000,
+    "bit_errors": 33412,
+    "ber": 0.1044125,
+    "ber_ci95": [
+      0.10335773865922637,
+      0.10547675893357944
+    ],
+    "messages": 10000,
+    "message_successes": 325,
+    "message_success": 0.0325,
+    "message_ci95": [
+      0.02920006871775234,
+      0.036158969758830276
+    ],
+    "theory_ber": 0.1034897429075999,
+    "theory_message_success": 0.030322737611823237
+  },
+  {
+    "experiment": "snr",
+    "value": -4,
+    "receiver": "average_fixed_threshold",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 1.1206887238456493,
+    "bits": 320000,
+    "bit_errors": 33412,
+    "ber": 0.1044125,
+    "ber_ci95": [
+      0.10335773865922637,
+      0.10547675893357944
+    ],
+    "messages": 10000,
+    "message_successes": 325,
+    "message_success": 0.0325,
+    "message_ci95": [
+      0.02920006871775234,
+      0.036158969758830276
+    ]
+  },
+  {
+    "experiment": "snr",
+    "value": 0,
+    "receiver": "single",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 76916,
+    "ber": 0.2403625,
+    "ber_ci95": [
+      0.23888511816005845,
+      0.24184611543238857
+    ],
+    "messages": 10000,
+    "message_successes": 1,
+    "message_success": 0.0001,
+    "message_ci95": [
+      1.765267360112231e-05,
+      0.0005662688974013381
+    ],
+    "theory_ber": 0.23975006109347677,
+    "theory_message_success": 0.000155097431360761
+  },
+  {
+    "experiment": "snr",
+    "value": 0,
+    "receiver": "average",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 7384,
+    "ber": 0.023075,
+    "ber_ci95": [
+      0.02256049176826047,
+      0.023600958642707774
+    ],
+    "messages": 10000,
+    "message_successes": 4727,
+    "message_success": 0.4727,
+    "message_ci95": [
+      0.46292715486602526,
+      0.48249381144501363
+    ],
+    "theory_ber": 0.022750131948179216,
+    "theory_message_success": 0.4788283490414074
+  },
+  {
+    "experiment": "snr",
+    "value": 0,
+    "receiver": "average_fixed_threshold",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 7384,
+    "ber": 0.023075,
+    "ber_ci95": [
+      0.02256049176826047,
+      0.023600958642707774
+    ],
+    "messages": 10000,
+    "message_successes": 4727,
+    "message_success": 0.4727,
+    "message_ci95": [
+      0.46292715486602526,
+      0.48249381144501363
+    ]
+  },
+  {
+    "experiment": "snr",
+    "value": 4,
+    "receiver": "single",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.4461542169214011,
+    "bits": 320000,
+    "bit_errors": 42264,
+    "ber": 0.132075,
+    "ber_ci95": [
+      0.1309063438778279,
+      0.13325248957073427
+    ],
+    "messages": 10000,
+    "message_successes": 109,
+    "message_success": 0.0109,
+    "message_ci95": [
+      0.009044474829555112,
+      0.013131152376640733
+    ],
+    "theory_ber": 0.13121019183532548,
+    "theory_message_success": 0.011098670576007611
+  },
+  {
+    "experiment": "snr",
+    "value": 4,
+    "receiver": "average",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.4461542169214011,
+    "bits": 320000,
+    "bit_errors": 268,
+    "ber": 0.0008375,
+    "ber_ci95": [
+      0.000743087057913865,
+      0.0009438972493984678
+    ],
+    "messages": 10000,
+    "message_successes": 9738,
+    "message_success": 0.9738,
+    "message_ci95": [
+      0.9704827359012093,
+      0.9767533872427375
+    ],
+    "theory_ber": 0.0007627552170952088,
+    "theory_message_success": 0.9758782146644719
+  },
+  {
+    "experiment": "snr",
+    "value": 4,
+    "receiver": "average_fixed_threshold",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.4461542169214011,
+    "bits": 320000,
+    "bit_errors": 268,
+    "ber": 0.0008375,
+    "ber_ci95": [
+      0.000743087057913865,
+      0.0009438972493984678
+    ],
+    "messages": 10000,
+    "message_successes": 9738,
+    "message_success": 0.9738,
+    "message_ci95": [
+      0.9704827359012093,
+      0.9767533872427375
+    ]
+  },
+  {
+    "experiment": "snr",
+    "value": 8,
+    "receiver": "single",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.2815042799373673,
+    "bits": 320000,
+    "bit_errors": 12149,
+    "ber": 0.037965625,
+    "ber_ci95": [
+      0.03730899108198964,
+      0.03863335182250313
+    ],
+    "messages": 10000,
+    "message_successes": 2864,
+    "message_success": 0.2864,
+    "message_ci95": [
+      0.2776227664408106,
+      0.2953412776631424
+    ],
+    "theory_ber": 0.03785229173202492,
+    "theory_message_success": 0.29089482287734686
+  },
+  {
+    "experiment": "snr",
+    "value": 8,
+    "receiver": "average",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.2815042799373673,
+    "bits": 320000,
+    "bit_errors": 0,
+    "ber": 0.0,
+    "ber_ci95": [
+      0.0,
+      1.2004414706966757e-05
+    ],
+    "messages": 10000,
+    "message_successes": 10000,
+    "message_success": 1.0,
+    "message_ci95": [
+      0.9996160016293234,
+      1.0
+    ],
+    "theory_ber": 2.533307722688711e-07,
+    "theory_message_success": 0.9999918934471195
+  },
+  {
+    "experiment": "snr",
+    "value": 8,
+    "receiver": "average_fixed_threshold",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.2815042799373673,
+    "bits": 320000,
+    "bit_errors": 0,
+    "ber": 0.0,
+    "ber_ci95": [
+      0.0,
+      1.2004414706966757e-05
+    ],
+    "messages": 10000,
+    "message_successes": 10000,
+    "message_success": 1.0,
+    "message_ci95": [
+      0.9996160016293234,
+      1.0
+    ]
+  },
+  {
+    "experiment": "snr",
+    "value": 12,
+    "receiver": "single",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.17761719292909026,
+    "bits": 320000,
+    "bit_errors": 814,
+    "ber": 0.00254375,
+    "ber_ci95": [
+      0.002375095744549026,
+      0.00272434759769812
+    ],
+    "messages": 10000,
+    "message_successes": 9207,
+    "message_success": 0.9207,
+    "message_ci95": [
+      0.9152410564241045,
+      0.925835847346808
+    ],
+    "theory_ber": 0.00243853690831621,
+    "theory_message_success": 0.9248455952849054
+  },
+  {
+    "experiment": "snr",
+    "value": 12,
+    "receiver": "average",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.17761719292909026,
+    "bits": 320000,
+    "bit_errors": 0,
+    "ber": 0.0,
+    "ber_ci95": [
+      0.0,
+      1.2004414706966757e-05
+    ],
+    "messages": 10000,
+    "message_successes": 10000,
+    "message_success": 1.0,
+    "message_ci95": [
+      0.9996160016293234,
+      1.0
+    ],
+    "theory_ber": 8.454216880565707e-16,
+    "theory_message_success": 0.9999999999999716
+  },
+  {
+    "experiment": "snr",
+    "value": 12,
+    "receiver": "average_fixed_threshold",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.17761719292909026,
+    "bits": 320000,
+    "bit_errors": 0,
+    "ber": 0.0,
+    "ber_ci95": [
+      0.0,
+      1.2004414706966757e-05
+    ],
+    "messages": 10000,
+    "message_successes": 10000,
+    "message_success": 1.0,
+    "message_ci95": [
+      0.9996160016293234,
+      1.0
+    ]
+  },
+  {
+    "experiment": "gain",
+    "value": 1.0,
+    "receiver": "single",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 7341,
+    "ber": 0.022940625,
+    "ber_ci95": [
+      0.022427599486586968,
+      0.02346510415056773
+    ],
+    "messages": 10000,
+    "message_successes": 4774,
+    "message_success": 0.4774,
+    "message_ci95": [
+      0.4676207502384243,
+      0.4871966064879302
+    ],
+    "theory_ber": 0.022750131948179216,
+    "theory_message_success": 0.4788283490414074
+  },
+  {
+    "experiment": "gain",
+    "value": 1.0,
+    "receiver": "average",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 0,
+    "ber": 0.0,
+    "ber_ci95": [
+      0.0,
+      1.2004414706966757e-05
+    ],
+    "messages": 10000,
+    "message_successes": 10000,
+    "message_success": 1.0,
+    "message_ci95": [
+      0.9996160016293234,
+      1.0
+    ],
+    "theory_ber": 7.70862895014001e-09,
+    "theory_message_success": 0.9999997533239028
+  },
+  {
+    "experiment": "gain",
+    "value": 1.0,
+    "receiver": "average_fixed_threshold",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 0,
+    "ber": 0.0,
+    "ber_ci95": [
+      0.0,
+      1.2004414706966757e-05
+    ],
+    "messages": 10000,
+    "message_successes": 10000,
+    "message_success": 1.0,
+    "message_ci95": [
+      0.9996160016293234,
+      1.0
+    ]
+  },
+  {
+    "experiment": "gain",
+    "value": 0.8,
+    "receiver": "single",
+    "ns": 8,
+    "gain": 0.8,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 17673,
+    "ber": 0.055228125,
+    "ber_ci95": [
+      0.054442013274726676,
+      0.05602491517734833
+    ],
+    "messages": 10000,
+    "message_successes": 1617,
+    "message_success": 0.1617,
+    "message_ci95": [
+      0.15461401799129224,
+      0.16904579530630756
+    ],
+    "theory_ber": 0.054799291699558,
+    "theory_message_success": 0.16472868402600824
+  },
+  {
+    "experiment": "gain",
+    "value": 0.8,
+    "receiver": "average",
+    "ns": 8,
+    "gain": 0.8,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 1,
+    "ber": 3.125e-06,
+    "ber_ci95": [
+      5.516394471628823e-07,
+      1.7702700232211957e-05
+    ],
+    "messages": 10000,
+    "message_successes": 9999,
+    "message_success": 0.9999,
+    "message_ci95": [
+      0.9994337311025987,
+      0.9999823473263989
+    ],
+    "theory_ber": 3.012880575881044e-06,
+    "theory_message_success": 0.99990359232385
+  },
+  {
+    "experiment": "gain",
+    "value": 0.8,
+    "receiver": "average_fixed_threshold",
+    "ns": 8,
+    "gain": 0.8,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 57,
+    "ber": 0.000178125,
+    "ber_ci95": [
+      0.0001374999007968652,
+      0.00023075023733736225
+    ],
+    "messages": 10000,
+    "message_successes": 9944,
+    "message_success": 0.9944,
+    "message_ci95": [
+      0.9927355694846269,
+      0.995684732926448
+    ]
+  },
+  {
+    "experiment": "gain",
+    "value": 0.6,
+    "receiver": "single",
+    "ns": 8,
+    "gain": 0.6,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 37041,
+    "ber": 0.115753125,
+    "ber_ci95": [
+      0.11464925887705214,
+      0.1168662164406226
+    ],
+    "messages": 10000,
+    "message_successes": 181,
+    "message_success": 0.0181,
+    "message_ci95": [
+      0.015666115469572122,
+      0.020903982160085984
+    ],
+    "theory_ber": 0.11506967022170829,
+    "theory_message_success": 0.020002789591142878
+  },
+  {
+    "experiment": "gain",
+    "value": 0.6,
+    "receiver": "average",
+    "ns": 8,
+    "gain": 0.6,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 118,
+    "ber": 0.00036875,
+    "ber_ci95": [
+      0.000307957295042499,
+      0.0004415382664086215
+    ],
+    "messages": 10000,
+    "message_successes": 9883,
+    "message_success": 0.9883,
+    "message_ci95": [
+      0.9859969856065695,
+      0.9902280015846275
+    ],
+    "theory_ber": 0.0003442569483225394,
+    "theory_message_success": 0.9890423581672249
+  },
+  {
+    "experiment": "gain",
+    "value": 0.6,
+    "receiver": "average_fixed_threshold",
+    "ns": 8,
+    "gain": 0.6,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 20817,
+    "ber": 0.065053125,
+    "ber_ci95": [
+      0.06420385792067605,
+      0.06591283464464996
+    ],
+    "messages": 10000,
+    "message_successes": 1107,
+    "message_success": 0.1107,
+    "message_ci95": [
+      0.10469926594625667,
+      0.11699971518515215
+    ]
+  },
+  {
+    "experiment": "gain",
+    "value": 0.4,
+    "receiver": "single",
+    "ns": 8,
+    "gain": 0.4,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 68131,
+    "ber": 0.212909375,
+    "ber_ci95": [
+      0.21149447747353423,
+      0.2143311652363078
+    ],
+    "messages": 10000,
+    "message_successes": 5,
+    "message_success": 0.0005,
+    "message_ci95": [
+      0.00021358842616382576,
+      0.0011700259461420934
+    ],
+    "theory_ber": 0.21185539858339666,
+    "theory_message_success": 0.000491347740389406
+  },
+  {
+    "experiment": "gain",
+    "value": 0.4,
+    "receiver": "average",
+    "ns": 8,
+    "gain": 0.4,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 3843,
+    "ber": 0.012009375,
+    "ber_ci95": [
+      0.011637783049440012,
+      0.012392683034231211
+    ],
+    "messages": 10000,
+    "message_successes": 6806,
+    "message_success": 0.6806,
+    "message_ci95": [
+      0.6713939232917513,
+      0.6896673764967604
+    ],
+    "theory_ber": 0.011825808327677993,
+    "theory_message_success": 0.6833956795964484
+  },
+  {
+    "experiment": "gain",
+    "value": 0.4,
+    "receiver": "average_fixed_threshold",
+    "ns": 8,
+    "gain": 0.4,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 139042,
+    "ber": 0.43450625,
+    "ber_ci95": [
+      0.43278959271205963,
+      0.4362244797162118
+    ],
+    "messages": 10000,
+    "message_successes": 0,
+    "message_success": 0.0,
+    "message_ci95": [
+      0.0,
+      0.00038399837067659573
+    ]
+  },
+  {
+    "experiment": "gain",
+    "value": 0.2,
+    "receiver": "single",
+    "ns": 8,
+    "gain": 0.2,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 110300,
+    "ber": 0.3446875,
+    "ber_ci95": [
+      0.3430426899111868,
+      0.34633603896013154
+    ],
+    "messages": 10000,
+    "message_successes": 0,
+    "message_success": 0.0,
+    "message_ci95": [
+      0.0,
+      0.00038399837067659573
+    ],
+    "theory_ber": 0.3445782583896758,
+    "theory_message_success": 1.3448287891991058e-06
+  },
+  {
+    "experiment": "gain",
+    "value": 0.2,
+    "receiver": "average",
+    "ns": 8,
+    "gain": 0.2,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 41625,
+    "ber": 0.130078125,
+    "ber_ci95": [
+      0.1289170559551434,
+      0.13124807543604994
+    ],
+    "messages": 10000,
+    "message_successes": 125,
+    "message_success": 0.0125,
+    "message_ci95": [
+      0.010502016506099209,
+      0.014872381905310471
+    ],
+    "theory_ber": 0.12894951764616974,
+    "theory_message_success": 0.01206108612632331
+  },
+  {
+    "experiment": "gain",
+    "value": 0.2,
+    "receiver": "average_fixed_threshold",
+    "ns": 8,
+    "gain": 0.2,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 159495,
+    "ber": 0.498421875,
+    "ber_ci95": [
+      0.4966895331909391,
+      0.5001542546979949
+    ],
+    "messages": 10000,
+    "message_successes": 0,
+    "message_success": 0.0,
+    "message_ci95": [
+      0.0,
+      0.00038399837067659573
+    ]
+  },
+  {
+    "experiment": "gain",
+    "value": 0.1,
+    "receiver": "single",
+    "ns": 8,
+    "gain": 0.1,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 134563,
+    "ber": 0.420509375,
+    "ber_ci95": [
+      0.41879999255277606,
+      0.42222066592407975
+    ],
+    "messages": 10000,
+    "message_successes": 0,
+    "message_success": 0.0,
+    "message_ci95": [
+      0.0,
+      0.00038399837067659573
+    ],
+    "theory_ber": 0.42074029056089696,
+    "theory_message_success": 2.5819409565296752e-08
+  },
+  {
+    "experiment": "gain",
+    "value": 0.1,
+    "receiver": "average",
+    "ns": 8,
+    "gain": 0.1,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 91720,
+    "ber": 0.286625,
+    "ber_ci95": [
+      0.28506085708139034,
+      0.28819426580258595
+    ],
+    "messages": 10000,
+    "message_successes": 0,
+    "message_success": 0.0,
+    "message_ci95": [
+      0.0,
+      0.00038399837067659573
+    ],
+    "theory_ber": 0.2858038224766658,
+    "theory_message_success": 2.0997166240761827e-05
+  },
+  {
+    "experiment": "gain",
+    "value": 0.1,
+    "receiver": "average_fixed_threshold",
+    "ns": 8,
+    "gain": 0.1,
+    "sigma": 0.25,
+    "bits": 320000,
+    "bit_errors": 159552,
+    "ber": 0.4986,
+    "ber_ci95": [
+      0.4968676542146972,
+      0.5003323793976642
+    ],
+    "messages": 10000,
+    "message_successes": 0,
+    "message_success": 0.0,
+    "message_ci95": [
+      0.0,
+      0.00038399837067659573
+    ]
+  },
+  {
+    "experiment": "samples",
+    "value": 1,
+    "receiver": "single",
+    "ns": 1,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 76438,
+    "ber": 0.23886875,
+    "ber_ci95": [
+      0.23739454315940886,
+      0.2403492262962271
+    ],
+    "messages": 10000,
+    "message_successes": 1,
+    "message_success": 0.0001,
+    "message_ci95": [
+      1.765267360112231e-05,
+      0.0005662688974013381
+    ],
+    "theory_ber": 0.23975006109347677,
+    "theory_message_success": 0.000155097431360761
+  },
+  {
+    "experiment": "samples",
+    "value": 1,
+    "receiver": "average",
+    "ns": 1,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 76438,
+    "ber": 0.23886875,
+    "ber_ci95": [
+      0.23739454315940886,
+      0.2403492262962271
+    ],
+    "messages": 10000,
+    "message_successes": 1,
+    "message_success": 0.0001,
+    "message_ci95": [
+      1.765267360112231e-05,
+      0.0005662688974013381
+    ],
+    "theory_ber": 0.23975006109347677,
+    "theory_message_success": 0.000155097431360761
+  },
+  {
+    "experiment": "samples",
+    "value": 1,
+    "receiver": "average_fixed_threshold",
+    "ns": 1,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 76438,
+    "ber": 0.23886875,
+    "ber_ci95": [
+      0.23739454315940886,
+      0.2403492262962271
+    ],
+    "messages": 10000,
+    "message_successes": 1,
+    "message_success": 0.0001,
+    "message_ci95": [
+      1.765267360112231e-05,
+      0.0005662688974013381
+    ]
+  },
+  {
+    "experiment": "samples",
+    "value": 2,
+    "receiver": "single",
+    "ns": 2,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 76580,
+    "ber": 0.2393125,
+    "ber_ci95": [
+      0.23783734736299167,
+      0.24079391143872625
+    ],
+    "messages": 10000,
+    "message_successes": 2,
+    "message_success": 0.0002,
+    "message_ci95": [
+      5.484892732085777e-05,
+      0.0007289958440074673
+    ],
+    "theory_ber": 0.23975006109347677,
+    "theory_message_success": 0.000155097431360761
+  },
+  {
+    "experiment": "samples",
+    "value": 2,
+    "receiver": "average",
+    "ns": 2,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 50937,
+    "ber": 0.159178125,
+    "ber_ci95": [
+      0.15791466242353985,
+      0.1604497703107176
+    ],
+    "messages": 10000,
+    "message_successes": 38,
+    "message_success": 0.0038,
+    "message_ci95": [
+      0.002769903124779159,
+      0.005211176858280293
+    ],
+    "theory_ber": 0.15865525393145705,
+    "theory_message_success": 0.003973448471325096
+  },
+  {
+    "experiment": "samples",
+    "value": 2,
+    "receiver": "average_fixed_threshold",
+    "ns": 2,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 50937,
+    "ber": 0.159178125,
+    "ber_ci95": [
+      0.15791466242353985,
+      0.1604497703107176
+    ],
+    "messages": 10000,
+    "message_successes": 38,
+    "message_success": 0.0038,
+    "message_ci95": [
+      0.002769903124779159,
+      0.005211176858280293
+    ]
+  },
+  {
+    "experiment": "samples",
+    "value": 4,
+    "receiver": "single",
+    "ns": 4,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 76625,
+    "ber": 0.239453125,
+    "ber_ci95": [
+      0.23797767309718884,
+      0.2409348323282874
+    ],
+    "messages": 10000,
+    "message_successes": 2,
+    "message_success": 0.0002,
+    "message_ci95": [
+      5.484892732085777e-05,
+      0.0007289958440074673
+    ],
+    "theory_ber": 0.23975006109347677,
+    "theory_message_success": 0.000155097431360761
+  },
+  {
+    "experiment": "samples",
+    "value": 4,
+    "receiver": "average",
+    "ns": 4,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 25194,
+    "ber": 0.07873125,
+    "ber_ci95": [
+      0.07780317393900518,
+      0.079669440230551
+    ],
+    "messages": 10000,
+    "message_successes": 728,
+    "message_success": 0.0728,
+    "message_ci95": [
+      0.06787023787202281,
+      0.07805785033588328
+    ],
+    "theory_ber": 0.07864960352514261,
+    "theory_message_success": 0.0727100538127037
+  },
+  {
+    "experiment": "samples",
+    "value": 4,
+    "receiver": "average_fixed_threshold",
+    "ns": 4,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 25194,
+    "ber": 0.07873125,
+    "ber_ci95": [
+      0.07780317393900518,
+      0.079669440230551
+    ],
+    "messages": 10000,
+    "message_successes": 728,
+    "message_success": 0.0728,
+    "message_ci95": [
+      0.06787023787202281,
+      0.07805785033588328
+    ]
+  },
+  {
+    "experiment": "samples",
+    "value": 8,
+    "receiver": "single",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 76916,
+    "ber": 0.2403625,
+    "ber_ci95": [
+      0.23888511816005845,
+      0.24184611543238857
+    ],
+    "messages": 10000,
+    "message_successes": 1,
+    "message_success": 0.0001,
+    "message_ci95": [
+      1.765267360112231e-05,
+      0.0005662688974013381
+    ],
+    "theory_ber": 0.23975006109347677,
+    "theory_message_success": 0.000155097431360761
+  },
+  {
+    "experiment": "samples",
+    "value": 8,
+    "receiver": "average",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 7384,
+    "ber": 0.023075,
+    "ber_ci95": [
+      0.02256049176826047,
+      0.023600958642707774
+    ],
+    "messages": 10000,
+    "message_successes": 4727,
+    "message_success": 0.4727,
+    "message_ci95": [
+      0.46292715486602526,
+      0.48249381144501363
+    ],
+    "theory_ber": 0.022750131948179216,
+    "theory_message_success": 0.4788283490414074
+  },
+  {
+    "experiment": "samples",
+    "value": 8,
+    "receiver": "average_fixed_threshold",
+    "ns": 8,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 7384,
+    "ber": 0.023075,
+    "ber_ci95": [
+      0.02256049176826047,
+      0.023600958642707774
+    ],
+    "messages": 10000,
+    "message_successes": 4727,
+    "message_success": 0.4727,
+    "message_ci95": [
+      0.46292715486602526,
+      0.48249381144501363
+    ]
+  },
+  {
+    "experiment": "samples",
+    "value": 16,
+    "receiver": "single",
+    "ns": 16,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 76513,
+    "ber": 0.239103125,
+    "ber_ci95": [
+      0.2376284183451694,
+      0.24058409548339715
+    ],
+    "messages": 10000,
+    "message_successes": 3,
+    "message_success": 0.0003,
+    "message_ci95": [
+      0.00010203219941781012,
+      0.0008817357722363795
+    ],
+    "theory_ber": 0.23975006109347677,
+    "theory_message_success": 0.000155097431360761
+  },
+  {
+    "experiment": "samples",
+    "value": 16,
+    "receiver": "average",
+    "ns": 16,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 732,
+    "ber": 0.0022875,
+    "ber_ci95": [
+      0.0021278457000701713,
+      0.002459103794439512
+    ],
+    "messages": 10000,
+    "message_successes": 9298,
+    "message_success": 0.9298,
+    "message_ci95": [
+      0.9246258093374135,
+      0.9346441056631528
+    ],
+    "theory_ber": 0.002338867490523638,
+    "theory_message_success": 0.9278071120197536
+  },
+  {
+    "experiment": "samples",
+    "value": 16,
+    "receiver": "average_fixed_threshold",
+    "ns": 16,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 732,
+    "ber": 0.0022875,
+    "ber_ci95": [
+      0.0021278457000701713,
+      0.002459103794439512
+    ],
+    "messages": 10000,
+    "message_successes": 9298,
+    "message_success": 0.9298,
+    "message_ci95": [
+      0.9246258093374135,
+      0.9346441056631528
+    ]
+  },
+  {
+    "experiment": "samples",
+    "value": 32,
+    "receiver": "single",
+    "ns": 32,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 76727,
+    "ber": 0.239771875,
+    "ber_ci95": [
+      0.2382957455771239,
+      0.24125425219553798
+    ],
+    "messages": 10000,
+    "message_successes": 1,
+    "message_success": 0.0001,
+    "message_ci95": [
+      1.765267360112231e-05,
+      0.0005662688974013381
+    ],
+    "theory_ber": 0.23975006109347677,
+    "theory_message_success": 0.000155097431360761
+  },
+  {
+    "experiment": "samples",
+    "value": 32,
+    "receiver": "average",
+    "ns": 32,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 15,
+    "ber": 4.6875e-05,
+    "ber_ci95": [
+      2.840829159684584e-05,
+      7.734499769624216e-05
+    ],
+    "messages": 10000,
+    "message_successes": 9985,
+    "message_success": 0.9985,
+    "message_ci95": [
+      0.9975264154500286,
+      0.9990907381744069
+    ],
+    "theory_ber": 3.167124183311996e-05,
+    "theory_message_success": 0.9989870176253145
+  },
+  {
+    "experiment": "samples",
+    "value": 32,
+    "receiver": "average_fixed_threshold",
+    "ns": 32,
+    "gain": 1.0,
+    "sigma": 0.7071067811865476,
+    "bits": 320000,
+    "bit_errors": 15,
+    "ber": 4.6875e-05,
+    "ber_ci95": [
+      2.840829159684584e-05,
+      7.734499769624216e-05
+    ],
+    "messages": 10000,
+    "message_successes": 9985,
+    "message_success": 0.9985,
+    "message_ci95": [
+      0.9975264154500286,
+      0.9990907381744069
+    ]
+  }
+]

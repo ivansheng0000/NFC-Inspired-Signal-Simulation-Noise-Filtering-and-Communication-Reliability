@@ -18,10 +18,12 @@ an NFC-inspired, baseband OOK signal with adjustable attenuation and Gaussian
 noise. We compare single-sample threshold decisions with per-bit averaging,
 measuring both bit errors and complete-message reliability.
 
-**Current milestone:** Zesen Long’s evaluation and integration contribution is
-available, with reproducible sweeps, confidence intervals, and reference receiver
-checks. Connecting the teammates’ transmitter, channel, and filtering modules is
-the next step. The reference components here support evaluator validation.
+**Final validation (December 2, 2026):** The transmitter, AWGN channel,
+convolution FIR receiver and evaluation framework are integrated. All existing
+module checks passed, and all 18 operating points reproduced the reference
+counts. Integrated results are in [results/integrated](results/integrated).
+Run `python src/run_experiments.py --engine integrated --output-dir artifacts/latest`.
+The independent reference remains available with `--engine reference`.
 
 [Quick start](#quick-start) · [Results](#reference-results) ·
 [Methods](docs/METHODS.md) · [Integration guide](docs/INTEGRATION.md) ·
@@ -105,11 +107,11 @@ docs/                   Model assumptions and teammate integration contract
 
 | Team member | Technical area | Current repository status |
 | :-- | :-- | :-- |
-| Leyan Pan | Transmitter and baseline receiver | Assigned module; teammate implementation pending integration |
-| Ivan Sheng | Channel and digital filtering | Assigned module; teammate implementation pending integration |
+| Leyan Pan | Transmitter and baseline receiver | Implemented and integrated; module checks passed |
+| Ivan Sheng | Channel and digital filtering | Implemented and integrated; module checks passed |
 | **Zesen Long** | **Evaluation and integration** | **Metrics, sweeps, plots, reference checks, and NPZ interface included** |
 
-The complete system demonstration remains an integration milestone. This is an
+The integrated simulation exports waveform plots and evaluator-compatible NPZ files. This is an
 educational simulation, with no antenna, RF hardware, or payment protocol.
 
 ## Next milestones
@@ -118,7 +120,7 @@ educational simulation, with no antenna, RF hardware, or payment protocol.
 - [x] Run SNR, attenuation, and samples-per-bit sweeps.
 - [x] Compare measured BER with ideal Gaussian predictions.
 - [x] Define a reusable interface for teammates’ decoded bit arrays.
-- [ ] Integrate the team’s transmitter, channel, and convolution receiver.
+- [x] Integrate the team’s transmitter, channel, and convolution receiver.
 - [ ] Evaluate preamble-based thresholds, timing offsets, and non-white noise.
 - [ ] Prepare the integrated classroom demonstration.
 

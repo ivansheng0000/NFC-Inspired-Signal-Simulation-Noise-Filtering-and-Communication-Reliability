@@ -1,8 +1,7 @@
-"""Reproducible evaluation harness with explicitly labeled reference OOK components.
+"""Reproducible sweeps using integrated team modules by default.
 
-These components validate the evaluator; they are not claimed to be the other
-team members' implementations. SNR is received total sample power / noise power,
-including OOK DC: E[(g*x)^2] = g^2/2 for equiprobable 0/1 bits. It is NOT Eb/N0.
+Use --engine reference for the independent original evaluator fixture.
+Both engines use received total sample SNR, including OOK DC, not Eb/N0.
 """
 import csv
 import json
@@ -38,7 +37,9 @@ def simulate(seed, ns, gain, sigma):
                           'average_fixed_threshold': avg >= .5}
 
 
-def run(output_dir=ROOT):
+def run(output_dir=ROOT, engine="integrated"):
+    from integrated_link import simulate_integrated
+    simulator = simulate_integrated if engine == "integrated" else simulate
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     for folder in ['results', 'figures']:
@@ -51,7 +52,7 @@ def run(output_dir=ROOT):
     for experiment, value, ns, gain, sigma in cases:
         records = {name: [] for name in ['single', 'average', 'average_fixed_threshold']}
         for seed in SEEDS:
-            bits, _, _, decisions = simulate(seed, ns, gain, sigma)
+            bits, _, _, decisions = simulator(seed, ns, gain, sigma)
             for name, decoded in decisions.items():
                 records[name].append(evaluate_bits(bits, decoded, LENGTH))
         for name, trials in records.items():
@@ -73,14 +74,14 @@ def run(output_dir=ROOT):
                     message_length=LENGTH, bits_per_point=MESSAGES*LENGTH*len(SEEDS),
                     snr_definition='(g^2/2)/sigma^2; total OOK sample power including DC',
                     threshold='g/2 (ideal gain knowledge); fixed 0.5 diagnostic also saved',
-                    model='reference components, perfect timing, independent AWGN',
+                    engine=engine, model='baseband OOK, perfect timing, independent AWGN',
                     interval='two-sided 95% Wilson; Bernoulli independence assumed')
     (output_dir/'results/manifest.json').write_text(json.dumps(manifest, indent=2))
-    plot(rows, output_dir)
+    plot(rows, output_dir, simulator)
     print(f'EECS 50 | Zesen Long | Evaluation & Integration | {generated_at.date()}')
     print(f'NumPy {np.__version__}; Matplotlib {matplotlib.__version__}; seeds={SEEDS}')
     print('Each operating point: 320000 bits; 10000 messages of 32 bits.')
-    print('Reference OOK model; ideal gain/timing; independent Gaussian sample noise.')
+    print(f'{engine} OOK model; ideal gain/timing; independent Gaussian sample noise.')
     print('SNR = (g^2/2)/sigma^2 (total sample power, not Eb/N0).')
     for exp, val in [('snr',0),('gain',.2),('samples',1),('samples',8)]:
         for r in rows:
@@ -90,7 +91,7 @@ def run(output_dir=ROOT):
     print('Saved metrics.csv, metrics.json, manifest.json and figures/performance.png.')
 
 
-def plot(rows, output_dir=ROOT):
+def plot(rows, output_dir=ROOT, simulator=simulate):
     plt.rcParams.update({'font.size':10, 'axes.spines.top':False, 'axes.spines.right':False})
     fig, axs = plt.subplots(2,2, figsize=(11,7.5), layout='constrained')
     colors = {'single':'#a34d23', 'average':'#14577e','average_fixed_threshold':'#777777'}
@@ -113,7 +114,7 @@ def plot(rows, output_dir=ROOT):
         if metric=='ber': ax.set_yscale('symlog',linthresh=1e-5);ax.set_ylim(0,.5)
         else: ax.set_ylim(-.03,1.03)
         ax.grid(alpha=.2); ax.legend(fontsize=7.5)
-    bits,tx,rx,_=simulate(50,8,1.,math.sqrt(.5))
+    bits,tx,rx,_=simulator(50,8,1.,math.sqrt(.5))
     ax=axs[1,1];n=12*8
     ax.plot(np.arange(n)/8,rx[:n],color='#87959e',lw=.8,label='Noisy samples')
     ax.step(np.arange(n)/8,tx[:n],where='post',color='#14577e',lw=1.5,label='Transmitted OOK')
@@ -122,7 +123,7 @@ def plot(rows, output_dir=ROOT):
     ax.axhline(.5,color='black',ls='--',lw=.7,label='Threshold g/2')
     ax.set(xlabel='Bit interval',ylabel='Amplitude',title='Waveform example: seed 50, SNR 0 dB')
     ax.legend(fontsize=7.5,ncol=2);ax.grid(alpha=.2)
-    fig.suptitle('NFC-inspired OOK reference simulation — evaluation results',fontsize=14)
+    fig.suptitle('NFC-inspired OOK simulation — evaluation results',fontsize=14)
     fig.supxlabel('320,000 bits / point; 10,000 messages of 32 bits; seeds 50–54. Error bars: 95% Wilson intervals.\n'
                   'Dotted lines: Gaussian theory. Zero observed errors are not proof of zero BER. Ideal timing and gain.',fontsize=9)
     fig.savefig(Path(output_dir)/'figures/performance.png',dpi=180)
@@ -134,4 +135,6 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, default=ROOT,
                         help='Output root containing results/ and figures/ (default: repository root)')
-    run(parser.parse_args().output_dir)
+    parser.add_argument('--engine', choices=['integrated', 'reference'], default='integrated')
+    args = parser.parse_args()
+    run(args.output_dir, args.engine)

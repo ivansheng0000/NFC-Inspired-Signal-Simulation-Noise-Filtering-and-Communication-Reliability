@@ -28,13 +28,22 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Verify metrics, alignment and theory
-        run: python src/verify_evaluation.py
+        run: |
+          python src/verify_evaluation.py
+          python src/verify_channel.py
+          python src/verify_filtering.py
+          python src/verify_transmitter_receiver.py
       - name: Exercise receiver integration interface
         run: |
           python src/evaluation.py results/example_reference_receiver_output.npz --message-length 32 > /tmp/integration.json
           python -c "import json; a=json.load(open('/tmp/integration.json')); b=json.load(open('results/integration_example.json')); assert a == b, 'NPZ evaluation differs from the recorded example'"
       - name: Reproduce reference sweeps
         run: |
-          python src/run_experiments.py --output-dir /tmp/nfc-evaluation
+          python src/run_experiments.py --engine reference --output-dir /tmp/nfc-evaluation
           python src/verify_reproduction.py /tmp/nfc-evaluation/results/metrics.json results/metrics.json
 
+      - name: Verify integrated team sweeps against reference
+        run: |
+          python src/run_experiments.py --engine integrated --output-dir /tmp/nfc-integrated
+          python src/verify_reproduction.py /tmp/nfc-integrated/results/metrics.json results/metrics.json
+          python src/run_signal_simulation.py --output-dir /tmp/nfc-demo
