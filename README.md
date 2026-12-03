@@ -13,6 +13,8 @@
 
 **Noise, filtering, and communication reliability** · UC Irvine EECS 50
 
+[**View complete source code**](src) · [**Read the final report**](docs/report/EECS50_NFC_Signal_Final_Report.pdf) · [**Open the presentation**](docs/slides/EECS50_Completed_Presentation_Final.pdf)
+
 How much can a simple receiver improve a noisy digital link? This project studies
 an NFC-inspired, baseband OOK signal with adjustable attenuation and Gaussian
 noise. We compare single-sample threshold decisions with per-bit averaging,
@@ -24,6 +26,26 @@ module checks passed, and all 18 operating points reproduced the reference
 counts. Integrated results are in [results/integrated](results/integrated).
 Run `python src/run_experiments.py --engine integrated --output-dir artifacts/latest`.
 The independent reference remains available with `--engine reference`.
+
+## Final report and presentation
+
+| Material | View | Editable version |
+| :-- | :-- | :-- |
+| Final report | [PDF](docs/report/EECS50_NFC_Signal_Final_Report.pdf) · [Live Google Doc](https://docs.google.com/document/d/15b-H6kWOXehH3acLOAEYXwbRPMDzsJR32VdhYF24M0E/edit) | [Word](docs/report/EECS50_NFC_Signal_Final_Report.docx) |
+| Completed presentation — 6 slides / 4 minutes | [PDF](docs/slides/EECS50_Completed_Presentation_Final.pdf) | [PowerPoint](docs/slides/EECS50_Completed_Presentation_Final.pptx) |
+| Fillable research presentation template — 6 slides | [PDF](docs/slides/EECS50_Fillable_Template_Ready.pdf) | [PowerPoint](docs/slides/EECS50_Fillable_Template_Ready.pptx) |
+
+![Six-slide research presentation overview](docs/assets/presentation_overview.png)
+
+The presentation and report link back to this repository. The completed deck
+contains editable charts and clickable links to the full code and online report.
+The repository is private; opening these repository links requires access.
+The live Google Doc and the exported report snapshot may diverge after later edits.
+
+[Four-minute speaker script](docs/slides/speaker_script.txt) ·
+[Template source and attribution](docs/slides/TEMPLATE_SOURCES.txt) ·
+[Deliverable guide](docs/DELIVERABLES.md) ·
+[Final integration validation](docs/FINAL_VALIDATION.md)
 
 [Quick start](#quick-start) · [Results](#reference-results) ·
 [Methods](docs/METHODS.md) · [Integration guide](docs/INTEGRATION.md) ·
@@ -52,6 +74,9 @@ python -m pip install -r requirements.txt
 
 # Check metric counts, message boundaries, FIR alignment and Gaussian theory
 python src/verify_evaluation.py
+python src/verify_channel.py
+python src/verify_filtering.py
+python src/verify_transmitter_receiver.py
 
 # Run all sweeps without replacing the checked-in reference snapshot
 python src/run_experiments.py --output-dir artifacts/latest
@@ -66,7 +91,7 @@ regenerates `results/` and `figures/` in the repository root.
 
 ## Reference results
 
-![BER, message reliability, sampling sweep and waveform](figures/performance.png)
+![Integrated BER, message reliability, sampling sweep and waveform](figures/integrated_performance.png)
 
 At **received sample SNR = 0 dB**, gain **g = 1**, and **8 samples per bit**:
 
@@ -94,12 +119,15 @@ reference run; fresh runs record their execution time separately.
 ```text
 src/
   evaluation.py          BER, message success, confidence intervals, NPZ interface
-  run_experiments.py     Reference model, parameter sweeps, plots and metadata
+  integrated_link.py     Adapter connecting team transmitter, channel and receivers
+  run_experiments.py     Integrated/reference sweeps, plots and metadata
   verify_evaluation.py   Metric, synchronization and analytical checks
   verify_reproduction.py Exact count checks and portable float comparison
 results/                Curated reference data and an example receiver output
 figures/                Measured performance figure
 docs/                   Model assumptions and teammate integration contract
+docs/report/            Final report PDF and editable Word snapshot
+docs/slides/            Completed presentation, fillable template and script
 .github/workflows/      Automated evaluation and reproducibility checks
 ```
 
@@ -114,15 +142,17 @@ docs/                   Model assumptions and teammate integration contract
 The integrated simulation exports waveform plots and evaluator-compatible NPZ files. This is an
 educational simulation, with no antenna, RF hardware, or payment protocol.
 
-## Next milestones
+## Completed work and future extensions
 
 - [x] Implement BER and complete-message success measurements.
 - [x] Run SNR, attenuation, and samples-per-bit sweeps.
 - [x] Compare measured BER with ideal Gaussian predictions.
 - [x] Define a reusable interface for teammates’ decoded bit arrays.
 - [x] Integrate the team’s transmitter, channel, and convolution receiver.
+- [x] Verify the modular demonstration and export aligned receiver arrays.
+- [x] Prepare the final report and six-slide presentation with code links.
 - [ ] Evaluate preamble-based thresholds, timing offsets, and non-white noise.
-- [ ] Prepare the integrated classroom demonstration.
+- [ ] Deliver the in-person classroom presentation.
 
 ## Development
 

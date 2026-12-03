@@ -1,0 +1,21 @@
+Research presentation template provenance — accessed December 2, 2026
+
+Michael Alley / Craft of Scientific Communication, Assertion–Evidence templates:
+https://www.craftscicom.org/ae_templates.html
+
+Downloaded original 16:9 PowerPoint source:
+https://www.craftscicom.org/uploads/5/6/1/4/56145985/ae_presentation_template_16_9_ratio.pptx
+
+Penn State Engineering, Assertion–Evidence approach:
+https://writing.engr.psu.edu/assertion_evidence_EA.html
+
+Adaptation:
+Selected six layouts from the downloaded source, retaining its slide masters and
+16:9 format, white canvas, top assertion headline and evidence area. Replaced
+instructional placeholder objects with project-specific editable text, native
+charts and an actual integrated waveform. Used Arial for font compatibility.
+The two presentations are adaptations, not an endorsement by the template author.
+The source template is included unchanged as research_template_original.pptx.
+
+Project figures and chart data were generated from the team's integrated software
+run on December 2, 2026. No stock research results or fabricated measurements were used.
