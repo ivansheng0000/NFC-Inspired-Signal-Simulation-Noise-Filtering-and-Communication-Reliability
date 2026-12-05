@@ -1,21 +1,29 @@
-EECS 50 — Four-minute reference script
-按 6 页安排：30 + 40 + 45 + 45 + 45 + 35 = 240 秒。
-这是可调整的参考讲稿；请自行计时排练，语速会影响总时长。
+EECS 50 four minute presentation transcript
 
-Slide 1 — Motivation — 30 seconds
-Our project studies communication reliability in an NFC-inspired digital link. We wanted to understand why noisy or weak signals cause decoding errors, and how much a simple receiver can help. We built a software simulation using on-off keying, attenuation and Gaussian noise. Our main comparison is between making one decision from a single sample and averaging the samples across each bit interval. The waveform on this slide comes from our integrated team demonstration.
+Speaker assignment: Leyan Pan — slides 1 and 2, 70 seconds; Zesen Long — slides 3 and 5, 90 seconds; Ivan Sheng — slides 4 and 6, 80 seconds.
+Total planned duration: 240 seconds. Spoken script: 474 words; target pace about 118 words per minute. Rehearse with the slide changes included.
 
-Slide 2 — Method — 40 seconds
-The received signal is the transmitted waveform multiplied by channel gain, plus noise. Each random bit becomes either zero or one, with multiple samples per bit. We apply the same noisy signal to both receivers so the comparison is fair. The baseline uses one sample and a threshold. The second receiver convolves the signal with a moving-average FIR filter, then samples at the end of each bit. We assume exact bit timing and known channel gain. Our SNR is received sample signal power divided by noise variance; it includes the DC component and is not energy per bit over noise density.
+Slide 1 — Everyday motivation
+Speaker: Leyan Pan | About 30 seconds
+Most of us tap a phone at a checkout, or a badge at a door, without thinking about the signal underneath. The reader still has to recover a complete digital message. Noise can make a zero look like a one, and one wrong bit can spoil that message. Our project asks whether a simple averaging filter can make those decisions more reliable.
 
-Slide 3 — BER result — 45 seconds
-This chart shows measured bit error rate against received sample SNR. Each operating point pools five seeds, totaling 320,000 bits and 10,000 messages. At zero decibels and eight samples per bit, the single-sample receiver has a BER of about 0.24036. Averaging reduces it to about 0.02308, which is a 10.4-fold reduction. The confidence intervals shown below the chart quantify the finite sample uncertainty at this operating point. Gaussian error predictions are consistent with the measured values. The benefit depends on having additional independent noise observations; it does not establish a free physical gain at fixed energy or bandwidth.
+Slide 2 — Simulation method
+Speaker: Leyan Pan | About 40 seconds
+We model thirty-two-bit messages as high and low signal levels. We weaken the signal and add Gaussian noise, then give exactly the same samples to two receivers. One reads a single sample; the other averages eight samples of that same bit before deciding. The animation shows why: one unlucky reading may cross the cutoff, while the average is more stable. We then count wrong bits and completely correct messages. Our model assumes known signal gain and correct timing.
 
-Slide 4 — Attenuation and threshold — 45 seconds
-We also measure the fraction of complete 32-bit messages recovered without any errors. Here noise standard deviation stays at 0.25, and we change channel gain while keeping eight samples per bit. Lower gain reduces reliability, even with averaging. Threshold selection is especially important: at gain 0.6, using the calibrated threshold of gain divided by two gives 98.83 percent message success. Keeping the threshold fixed at 0.5 gives only 11.07 percent on the same data. This separates two effects: weaker signal amplitude and a receiver threshold that no longer matches the received levels. A good BER alone is also insufficient to guarantee that an entire message succeeds.
+Slide 3 — Bit error results
+Speaker: Zesen Long | About 45 seconds
+Here is the main result. At zero-decibel sample SNR, the single-sample receiver gets about twenty-four bits wrong out of every hundred. Averaging eight samples reduces that to about two point three, roughly a tenfold improvement. Each setting pools five seeds and three hundred twenty thousand bits. A cleaner signal reduces errors for both receivers. But a complete message is a stricter test: all thirty-two bits must be right. At this setting, complete-message success increases from zero point zero one percent to forty-seven point two seven percent.
 
-Slide 5 — Integration and verification — 45 seconds
-The final simulation connects Leyan's bit generator, OOK modulator and baseline receiver, Ivan's attenuation and AWGN channel and convolution FIR receiver, and Zesen's common evaluator. The function chain on the right shows the actual modules being called. We retained an independent reference engine to check the integration. All module verification scripts passed, and all eighteen parameter conditions reproduced the archived bit-error and message-success counts. Floating-point fields agreed within the established tolerance. The integrated demonstration also exported waveforms, metrics and aligned transmitted and decoded arrays. These checks support the correctness of the software interfaces and filter alignment under the stated model.
+Slide 4 — Gain and threshold comparison
+Speaker: Ivan Sheng | About 50 seconds
+This graph separates filtering from threshold calibration. Blue is a single sample with a gain-aware threshold. Red averages eight samples and uses half the gain as its threshold. Gray also averages, but keeps the threshold fixed at zero point five. The red curve stays reliable at weaker signal levels. At gain zero point six, red achieves ninety-eight point eight three percent complete-message success, while gray achieves eleven point zero seven percent on identical received samples. It is like listening for a quieter voice: a fixed loud-enough rule may miss it. Here, gain is a model parameter, not a measured tap distance.
 
-Slide 6 — Conclusions — 35 seconds
-We draw two conclusions. First, aligned averaging substantially improves detection under independent Gaussian noise. Second, attenuation and threshold calibration strongly affect complete-message reliability. The model still assumes ideal timing and known gain, and it omits physical antenna coupling and detailed NFC protocols. Future work could estimate gain from a preamble and introduce timing errors or correlated noise. Our references include the course signals textbook, NFC Forum materials, official software documentation and OpenAI Codex, which assisted with code, verification and writing. The slide structure adapts Michael Alley's research presentation template.
+Slide 5 — Integration and verification
+Speaker: Zesen Long | About 45 seconds
+We connected the full chain into one repeatable program. Leyan provided bit generation and the basic receiver. Ivan provided the noise model and FIR averaging filter. I handled error measurements, uncertainty and integration. All module checks passed, and all eighteen integrated test settings reproduced the reference error counts. These checks support correct interfaces and sample alignment under our assumptions. Seeds and raw results are saved, and the code link opens the actual adapter. The reader photograph gives everyday context; our project did not build or measure that hardware.
+
+Slide 6 — References and project links
+Speaker: Ivan Sheng | About 30 seconds
+Our main lesson is that averaging reduces independent noise, while threshold calibration still matters. Real NFC also involves antennas, synchronization, coding and security that our model does not implement. The GitHub window opens the source and raw results; the report window opens the detailed methods and plots. References, photo credits and our use of OpenAI Codex are listed here.
+

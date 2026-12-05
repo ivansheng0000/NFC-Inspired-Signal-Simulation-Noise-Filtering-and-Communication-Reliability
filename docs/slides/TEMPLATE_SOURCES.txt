@@ -1,21 +1,52 @@
-Research presentation template provenance — accessed December 2, 2026
+Presentation design and media sources
 
-Michael Alley / Craft of Scientific Communication, Assertion–Evidence templates:
+Research presentation framework
+Michael Alley, Assertion–Evidence 16:9 research presentation template:
 https://www.craftscicom.org/ae_templates.html
+Original source template already saved in the project delivery folder under templates/.
+The revision keeps a white canvas, clear takeaway headings and visual evidence,
+with fuller explanations and familiar contactless-use examples.
 
-Downloaded original 16:9 PowerPoint source:
-https://www.craftscicom.org/uploads/5/6/1/4/56145985/ae_presentation_template_16_9_ratio.pptx
+Peer examples inspected from the user-provided course signup sheet
+Heart Rate Algorithm Optimization Slides:
+https://docs.google.com/presentation/d/1FFjtwEjLLB4h8TAJ_hUmspUE8NlzMCgQl5XpWS7gugA/edit
+Image Processing Using Convolution Kernels:
+https://docs.google.com/presentation/d/1BKbU1m0iTszXNnoJAFJKzpgaJSrVpMslcyBP5H9LuKo/edit
+These informed the use of real photos, concrete motivation, and explanatory
+captions. Their text, images, measurements and personal information were not reused.
 
-Penn State Engineering, Assertion–Evidence approach:
-https://writing.engr.psu.edu/assertion_evidence_EA.html
+Photo 1: smartphone contactless payment
+Bogdan Hoyaux / European Commission, © European Union.
+Source: https://commons.wikimedia.org/wiki/File:P059743-876254.jpg
+License: Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Downloaded image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/P059743-876254.jpg/960px-P059743-876254.jpg
+Used unchanged except scaling in the slide. This is an illustration of a use case,
+not an experiment photograph or an endorsement.
 
-Adaptation:
-Selected six layouts from the downloaded source, retaining its slide masters and
-16:9 format, white canvas, top assertion headline and evidence area. Replaced
-instructional placeholder objects with project-specific editable text, native
-charts and an actual integrated waveform. Used Arial for font compatibility.
-The two presentations are adaptations, not an endorsement by the template author.
-The source template is included unchanged as research_template_original.pptx.
+Photo 2: contactless reader and circuit board
+Author: SirRuddy.
+Source: https://commons.wikimedia.org/wiki/File:Contactless-payment.jpg
+License: Creative Commons Attribution–ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+Downloaded image: https://upload.wikimedia.org/wikipedia/commons/b/bb/Contactless-payment.jpg
+Used unchanged except scaling in the slide. The image retains its CC BY-SA license.
+This is not the team's hardware.
 
-Project figures and chart data were generated from the team's integrated software
-run on December 2, 2026. No stock research results or fabricated measurements were used.
+Animation
+Created from the team's OOK + AWGN model, with PCG64 seed 50, gain 0.6,
+noise sigma 0.25, eight independent sample noises and threshold 0.3.
+The single-sample decision uses sample index 4 of the same eight readings.
+Thirty-two looping frames illustrate the mechanism; they are separate from the
+pooled BER experiment. Values are saved in assets/animation_data.json.
+
+Quantitative charts
+Source: assets/metrics.json, copied without modification from the integrated
+team run. The two displayed result charts remain native editable charts with
+embedded literal workbooks. Slide 4 compares three gain-sweep curves: single
+sample with T=g/2, FIR average with T=g/2, and FIR average with T=0.5.
+The 98.83% and 11.07% callouts are complete-message success at g=0.6,
+Ns=8 and sigma=0.25, using identical received samples.
+
+Report thumbnail
+Actual first-page image from the completed report export; not an invented mockup.

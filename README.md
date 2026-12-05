@@ -35,14 +35,18 @@ The independent reference remains available with `--engine reference`.
 | Completed presentation — 6 slides / 4 minutes | [PDF](docs/slides/EECS50_Completed_Presentation_Final.pdf) | [PowerPoint](docs/slides/EECS50_Completed_Presentation_Final.pptx) |
 | Fillable research presentation template — 6 slides | [PDF](docs/slides/EECS50_Fillable_Template_Ready.pdf) | [PowerPoint](docs/slides/EECS50_Fillable_Template_Ready.pptx) |
 
-![Six-slide research presentation overview](docs/assets/presentation_overview.png)
+![Latest six-slide presentation overview](docs/assets/presentation_overview.png)
 
 The presentation and report link back to this repository. The completed deck
 contains editable charts and clickable links to the full code and online report.
-The repository is private; opening these repository links requires access.
-The live Google Doc and the exported report snapshot may diverge after later edits.
+The report PDF and Word snapshot were refreshed from the live Google Doc on
+December 4, 2026. The latest six-slide deck includes everyday tap examples, an
+embedded averaging animation, and the three-curve threshold comparison on slide 4.
+Code links open the relevant source files; the final slide links to GitHub and the report.
+The live Google Doc may change after this export.
 
 [Four-minute speaker script](docs/slides/speaker_script.txt) ·
+[Speaker handout PDF](docs/slides/EECS50_4min_Presentation_Transcript.pdf) ·
 [Template source and attribution](docs/slides/TEMPLATE_SOURCES.txt) ·
 [Deliverable guide](docs/DELIVERABLES.md) ·
 [Final integration validation](docs/FINAL_VALIDATION.md)
@@ -186,3 +190,4 @@ python src/run_signal_simulation.py --noise-std 0 --output-dir artifacts/noisele
 Default outputs are in `artifacts/signal_simulation/`: `single.npz`,
 `average.npz`, `metrics.json`, and `waveforms.png`. The simulation entry
 function is `run_signal_simulation()`.
+
